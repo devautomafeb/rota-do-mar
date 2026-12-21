@@ -97,8 +97,8 @@ h1,h2,.num{font-family:"Saira Condensed",Saira,sans-serif;font-weight:700;line-h
  <p id="etapa" role="status">Ligando o motor</p><button id="denovo" hidden onclick="location.reload()">Tentar de novo</button></div>
 <script>
 function etapa(p,t,s){for(const[i,f]of[['barra','scaleX('+p+')'],['carro','translateX('+p*100+'%)']]){const e=document.getElementById(i);e.style.transitionDuration=s+'s';e.style.transform=f}document.getElementById('etapa').textContent=t}
-function falhou(){etapa(.04,'Não deu para carregar. Confira a internet.',.3);document.getElementById('denovo').hidden=false;window.__falhou=1}
-addEventListener('error',e=>{if(document.getElementById('abre')&&!window.__falhou&&e.message)falhou()});
+function falhou(m){if(window.__falhou)return;etapa(.04,m||'Não deu para carregar. Confira a internet.',.3);document.getElementById('denovo').hidden=false;window.__falhou=1}
+addEventListener('error',e=>{if(document.getElementById('abre')&&!window.__falhou&&e.message)falhou(/webgl/i.test(e.message)?'Este navegador não conseguiu abrir o 3D. Tente no Chrome, com a aceleração gráfica ligada.':'O jogo travou ao abrir: '+e.message)});
 requestAnimationFrame(()=>requestAnimationFrame(()=>window.__falhou||etapa(.3,'Ligando o motor',2)));
 </script>
 <canvas id="c" aria-label="Vista 3D do caminhão"></canvas>
@@ -134,7 +134,7 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>window.__falhou||etapa(.3,'L
  <button id="btela2" class="tela" style="margin-top:12px;padding:0 18px;border-radius:8px;background:#46542b">Tela cheia</button>
  <p id="ajuda" style="margin:14px 0 0">Teclado: W A S D ou setas para dirigir, espaço para o freio de mão, F põe em tela cheia, C troca a câmera, R volta à pista. L para o caminhão e começa o nivelamento: Q, E, A e D descem cada sapata, com Shift sobem. Com a lançadora içada, espaço atira. M abre o mapa da rota do míssil. Arraste para olhar em volta.</p>
 </div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="falhou()"></script>
+<script src="three.min.js" onerror="falhou()"></script>
 <script>window.__falhou||etapa(.85,'Carregando o caminhão',7)</script>
 <script src="caminhao.js" onerror="falhou()"></script>
 <script>
